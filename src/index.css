@@ -80,6 +80,106 @@
   --tape-2: #ffd0b099;
 }
 
+[data-theme='blueberry'] {
+  --bg: #eef5ff;
+  --bg-dot: #c9daf6;
+  --surface: #f9fbff;
+  --surface-2: #ddeaff;
+  --surface-3: #e7f6f2;
+  --ink: #2b3a55;
+  --ink-soft: #586c8f;
+  --ink-faint: #8ea1c2;
+  --accent: #6ea8f5;
+  --accent-deep: #3d75c4;
+  --accent-soft: #d3e5ff;
+  --accent-2: #ff9482;
+  --accent-2-soft: #ffe2dc;
+  --accent-3: #ffd166;
+  --accent-3-soft: #fff2cc;
+  --berry: #9b8cf5;
+  --berry-soft: #e6e2ff;
+  --sky-pill: #d6f0ff;
+  --shadow: #2b3a5524;
+  --shadow-strong: #2b3a5538;
+  --tape: #ffe08a99;
+  --tape-2: #c9e4ff99;
+}
+
+[data-theme='lavender'] {
+  --bg: #f6f1ff;
+  --bg-dot: #ddd0f2;
+  --surface: #fcfaff;
+  --surface-2: #ece3fb;
+  --surface-3: #fff0f6;
+  --ink: #3f2f54;
+  --ink-soft: #6f5b8a;
+  --ink-faint: #a190b8;
+  --accent: #a685e2;
+  --accent-deep: #7853bd;
+  --accent-soft: #e4d8fa;
+  --accent-2: #ff8fb8;
+  --accent-2-soft: #ffe0ec;
+  --accent-3: #ffd470;
+  --accent-3-soft: #fff2cf;
+  --berry: #f07ea4;
+  --berry-soft: #ffdce8;
+  --sky-pill: #e0f0ff;
+  --shadow: #3f2f5424;
+  --shadow-strong: #3f2f5438;
+  --tape: #ffcce099;
+  --tape-2: #ffe29999;
+}
+
+[data-theme='mint'] {
+  --bg: #eefbf7;
+  --bg-dot: #c3e8dc;
+  --surface: #f9fffd;
+  --surface-2: #daf5ec;
+  --surface-3: #fff4e8;
+  --ink: #33403c;
+  --ink-soft: #597069;
+  --ink-faint: #8ba39b;
+  --accent: #52c4a0;
+  --accent-deep: #2f9474;
+  --accent-soft: #cbf2e4;
+  --accent-2: #e6926c;
+  --accent-2-soft: #fde2d4;
+  --accent-3: #ffd266;
+  --accent-3-soft: #fff2cc;
+  --berry: #f282a4;
+  --berry-soft: #ffe0ea;
+  --sky-pill: #d9f1ff;
+  --shadow: #33403c24;
+  --shadow-strong: #33403c38;
+  --tape: #ffe09a99;
+  --tape-2: #b9ebd999;
+}
+
+[data-theme='peach'] {
+  --bg: #fff4ee;
+  --bg-dot: #f5d2c0;
+  --surface: #fffbf8;
+  --surface-2: #ffe4d6;
+  --surface-3: #fff4d8;
+  --ink: #4f3126;
+  --ink-soft: #855a4a;
+  --ink-faint: #b68e7e;
+  --accent: #ff9472;
+  --accent-deep: #d46542;
+  --accent-soft: #ffd9cc;
+  --accent-2: #f4b95f;
+  --accent-2-soft: #ffedd0;
+  --accent-3: #83c987;
+  --accent-3-soft: #d9f2db;
+  --berry: #f27aa2;
+  --berry-soft: #ffdde9;
+  --sky-pill: #dff0ff;
+  --shadow: #4f312624;
+  --shadow-strong: #4f312638;
+  --tape: #ffe09e99;
+  --tape-2: #c9eed099;
+}
+
 [data-theme='midnight'] {
   --bg: #1b2033;
   --bg-dot: #2b324e;
@@ -186,6 +286,8 @@ h1, h2, h3, h4, .font-display {
   color: #1f2a1b;
 }
 
+[data-theme='blueberry'] .doodle-btn-primary,
+[data-theme='lavender'] .doodle-btn-primary,
 [data-theme='strawberry'] .doodle-btn-primary {
   color: #fffafd;
 }

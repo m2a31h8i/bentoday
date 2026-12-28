@@ -18,7 +18,25 @@ export type FoodId =
   | 'icecream'
   | 'cupcake';
 
-export type ThemeId = 'matcha' | 'strawberry' | 'honey' | 'midnight';
+export type ThemeId =
+  | 'matcha'
+  | 'strawberry'
+  | 'honey'
+  | 'blueberry'
+  | 'lavender'
+  | 'mint'
+  | 'peach'
+  | 'midnight'
+  | 'custom';
+
+export interface CustomThemeColors {
+  bg: string;
+  surface: string;
+  ink: string;
+  accent: string;
+  accent2: string;
+  accent3: string;
+}
 export type SkyTime = 'auto' | 'sunrise' | 'day' | 'golden' | 'night';
 
 export type BuiltInTab =
@@ -230,9 +248,9 @@ export interface CustomModule {
 export interface UserProfile {
   name: string;
   plannerTitle: string;
-  year: number;
   currency: string;
   theme: ThemeId;
+  customColors?: CustomThemeColors;
   skyTime: SkyTime;
   waterGoal: number;
   workoutTargetMin: number;

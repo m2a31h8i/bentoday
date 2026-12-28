@@ -21,7 +21,9 @@ It starts as a **completely clean slate** with zero pre-filled sample data — a
 - **Home Chores & Trips:** Room-by-room chores plus trip countdowns and packing lists.
 - **Yearbook & Year in Pixels:** Dynamic yearly mood grid, food stats, completed bingo badges, and favorite photos.
 - **Add / Drop Any Module:** Hide built-in tabs you don't need, or create your own **custom everyday trackers** (checklist or counter) right inside Settings.
-- **4 Switchable Themes:** *Matcha Picnic*, *Strawberry Café*, *Honey Toast*, and *Midnight Ramen* (dark mode).
+- **Multi-User Support:** Different people can each have their own completely separate planner (name, tasks, habits, theme & data) on the same device via **Settings → Users & Separate Planners** — or across devices with optional cloud accounts!
+- **8+ Cute Themes & Custom Color Picker:** *Matcha Picnic*, *Strawberry Café*, *Honey Toast*, *Blueberry Milk*, *Taro Boba*, *Mint Choco*, *Peach Mochi*, *Midnight Ramen* (dark mode), **plus a full Custom Color Picker** to design your own palette.
+- **Yearbook for Any Year:** Pick or type any year to view mood pixels, completed tasks, habits, bingo badges, and photos.
 - **Mobile-Ready + Widget View:** Works great on phones (installable PWA) with a compact **Widget Mode** (`?widget=1`).
 
 ---

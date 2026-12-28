@@ -5,26 +5,35 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Palette,
   Plus,
   RefreshCw,
   RotateCcw,
   Smartphone,
+  Trash2,
   Upload,
+  Users,
 } from 'lucide-react';
-import { AppState, BuiltInTab, CloudSyncConfig, CustomModule, FoodId, UserProfile } from '../types';
+import { AppState, BuiltInTab, CloudSyncConfig, CustomModule, CustomThemeColors, FoodId, UserProfile } from '../types';
 import { CORE_LOCKED_TABS } from '../lib/seed';
 import {
   exportStateAsJson,
   getSupabaseClient,
+  LocalProfileMeta,
   pullStateFromCloud,
   pushStateToCloud,
   SUPABASE_SETUP_SQL,
 } from '../lib/sync';
 import { FoodDoodle } from './FoodDoodles';
-import { FoodPicker, MODULE_META, THEME_OPTIONS } from './FoodPicker';
+import { DEFAULT_CUSTOM_COLORS, FoodPicker, MODULE_META, THEME_OPTIONS } from './FoodPicker';
 
 interface SettingsViewProps {
   state: AppState;
+  profiles: LocalProfileMeta[];
+  activeProfileId: string;
+  onSwitchProfile: (id: string) => void;
+  onCreateProfile: (label: string) => void;
+  onDeleteProfile: (id: string) => void;
   syncConfig: CloudSyncConfig;
   onUpdateProfile: (patch: Partial<UserProfile>) => void;
   onToggleTab: (tab: BuiltInTab) => void;
@@ -37,6 +46,11 @@ interface SettingsViewProps {
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
   state,
+  profiles,
+  activeProfileId,
+  onSwitchProfile,
+  onCreateProfile,
+  onDeleteProfile,
   syncConfig,
   onUpdateProfile,
   onToggleTab,
@@ -47,6 +61,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onOpenWidgetMode,
 }) => {
   const { profile } = state;
+  const [newUserName, setNewUserName] = useState('');
+  const customColors = profile.customColors || DEFAULT_CUSTOM_COLORS;
+
+  const setCustomColor = (key: keyof CustomThemeColors, val: string) => {
+    onUpdateProfile({
+      theme: 'custom',
+      customColors: { ...customColors, [key]: val },
+    });
+  };
 
   // Custom module form
   const [cmTitle, setCmTitle] = useState('');
@@ -200,10 +223,99 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </div>
 
-      {/* Switchable Themes */}
+      {/* Multi-User Profiles */}
       <div className="doodle-card p-5 space-y-3">
-        <h3 className="font-display text-xl font-bold">Switchable Doodle Themes</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <h3 className="font-display text-xl font-bold flex items-center gap-2">
+            <Users size={20} /> Users & Separate Planners
+          </h3>
+          <p className="text-xs font-bold text-[var(--ink-soft)]">
+            Multiple people can use this device with completely separate tasks, habits, and themes!
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {profiles.map((p) => {
+            const active = p.id === activeProfileId;
+            return (
+              <div
+                key={p.id}
+                className={`inline-flex items-center gap-2 rounded-full border-2 px-3 py-1.5 ${
+                  active
+                    ? 'border-[var(--ink)] bg-[var(--accent-soft)] shadow-[2px_2px_0_var(--shadow)]'
+                    : 'border-[var(--ink)]/35 bg-[var(--surface-2)]'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => onSwitchProfile(p.id)}
+                  className="font-display text-xs font-bold cursor-pointer"
+                >
+                  {p.label} {active ? '(Active)' : ''}
+                </button>
+                {profiles.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (confirm(`Delete user "${p.label}" and all their data?`)) onDeleteProfile(p.id);
+                    }}
+                    className="text-[var(--ink-faint)] hover:text-[#d94b4b] cursor-pointer"
+                    title="Delete user"
+                  >
+                    <Trash2 size={12} />
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const label = newUserName.trim();
+            if (!label) return;
+            onCreateProfile(label);
+            setNewUserName('');
+          }}
+          className="flex flex-wrap gap-2"
+        >
+          <input
+            value={newUserName}
+            onChange={(e) => setNewUserName(e.target.value)}
+            placeholder="New user name (e.g. Alex, Sam)..."
+            className="doodle-input flex-1 min-w-[200px] text-xs"
+            required
+          />
+          <button type="submit" className="doodle-btn doodle-btn-primary px-4 py-1.5 text-xs">
+            <Plus size={14} /> Add User
+          </button>
+        </form>
+      </div>
+
+      {/* Switchable Themes + Custom Color Picker */}
+      <div className="doodle-card p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-display text-xl font-bold flex items-center gap-2">
+              <Palette size={20} /> Themes & Custom Colors
+            </h3>
+            <p className="text-xs font-bold text-[var(--ink-soft)]">
+              Pick from 8 cute preset themes or build your very own color palette!
+            </p>
+          </div>
+          {profile.theme === 'custom' && (
+            <button
+              type="button"
+              onClick={() => onUpdateProfile({ customColors: DEFAULT_CUSTOM_COLORS })}
+              className="doodle-btn doodle-btn-secondary px-3 py-1 text-xs"
+            >
+              Reset Colors
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {THEME_OPTIONS.map((t) => {
             const active = profile.theme === t.id;
             return (
@@ -227,6 +339,36 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </button>
             );
           })}
+        </div>
+
+        {/* Always-accessible custom color picker */}
+        <div className="rounded-2xl border-2 border-dashed border-[var(--ink-faint)] bg-[var(--surface-2)] p-4 space-y-2.5">
+          <div className="font-display text-sm font-bold">
+            Pick Your Own Colors {profile.theme !== 'custom' && <span className="text-xs text-[var(--ink-soft)] font-body">(picking any color activates Custom mode)</span>}
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {(
+              [
+                ['bg', 'Paper Bg'],
+                ['surface', 'Cards'],
+                ['accent', 'Accent 1'],
+                ['accent2', 'Accent 2'],
+                ['accent3', 'Highlight'],
+                ['ink', 'Doodle Ink'],
+              ] as const
+            ).map(([key, label]) => (
+              <label key={key} className="flex flex-col items-center gap-1.5 rounded-xl border-2 border-[var(--ink)]/30 bg-[var(--surface)] p-2 cursor-pointer">
+                <input
+                  type="color"
+                  value={customColors[key]}
+                  onChange={(e) => setCustomColor(key, e.target.value)}
+                  className="w-10 h-10 rounded-xl border-2 border-[var(--ink)] cursor-pointer bg-transparent p-0"
+                />
+                <span className="text-[11px] font-bold">{label}</span>
+                <span className="text-[9px] font-mono text-[var(--ink-faint)] uppercase">{customColors[key]}</span>
+              </label>
+            ))}
+          </div>
         </div>
       </div>
 

@@ -9,7 +9,6 @@ import { FoodPicker } from './FoodPicker';
 interface GoalsViewProps {
   goals: GoalItem[];
   bingo: BingoTile[];
-  year: number;
   onUpdateGoalProgress: (id: string, delta: number) => void;
   onAddGoal: (goal: Omit<GoalItem, 'id'>) => void;
   onDeleteGoal: (id: string) => void;
@@ -28,7 +27,6 @@ const BINGO_LINES = [
 export const GoalsView: React.FC<GoalsViewProps> = ({
   goals,
   bingo,
-  year,
   onUpdateGoalProgress,
   onAddGoal,
   onDeleteGoal,

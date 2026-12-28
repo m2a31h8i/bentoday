@@ -24,7 +24,6 @@ export function createSeedState(): AppState {
     profile: {
       name: '',
       plannerTitle: 'BentoDay',
-      year: new Date().getFullYear(),
       currency: '₹',
       theme: 'matcha',
       skyTime: 'auto',

@@ -14,9 +14,20 @@ import {
 } from './types';
 import { CORE_LOCKED_TABS, createSeedState } from './lib/seed';
 import { calcOverallStreak, calcXP, todayKey, uid } from './lib/date';
-import { loadLocalState, loadSyncConfig, saveLocalState, saveSyncConfig } from './lib/sync';
+import {
+  deleteProfileState,
+  getActiveProfileId,
+  loadLocalState,
+  loadProfiles,
+  loadSyncConfig,
+  LocalProfileMeta,
+  saveLocalState,
+  saveProfiles,
+  saveSyncConfig,
+  setActiveProfileId,
+} from './lib/sync';
 import { FoodDoodle } from './components/FoodDoodles';
-import { MODULE_META } from './components/FoodPicker';
+import { applyCustomColorsToRoot, MODULE_META } from './components/FoodPicker';
 import { SkyBanner } from './components/SkyBanner';
 import { OverviewView } from './components/OverviewView';
 import { CalendarView } from './components/CalendarView';
@@ -43,7 +54,13 @@ function getInitialRoute(): ActiveRoute {
 }
 
 export default function App() {
-  const [state, setState] = useState<AppState>(() => loadLocalState() || createSeedState());
+  const [profiles, setProfiles] = useState<LocalProfileMeta[]>(() => loadProfiles());
+  const [activeProfileId, setActiveProfile] = useState<string>(() => getActiveProfileId(loadProfiles()));
+  const [state, setState] = useState<AppState>(() => {
+    const list = loadProfiles();
+    const pid = getActiveProfileId(list);
+    return loadLocalState(pid) || createSeedState();
+  });
   const [syncConfig, setSyncConfig] = useState<CloudSyncConfig>(() => loadSyncConfig());
   const [activeRoute, setActiveRoute] = useState<ActiveRoute>(getInitialRoute);
   const [widgetMode, setWidgetMode] = useState<boolean>(() => new URLSearchParams(window.location.search).get('widget') === '1');
@@ -51,15 +68,64 @@ export default function App() {
   const [taskModalOpen, setTaskModalOpen] = useState(false);
   const [taskModalDate, setTaskModalDate] = useState<string | undefined>(undefined);
 
-  // Persist locally on every update
+  // Persist locally on every update under the active user profile
   useEffect(() => {
-    saveLocalState(state);
-  }, [state]);
+    saveLocalState(activeProfileId, state);
+    if (state.profile.name.trim()) {
+      setProfiles((prev) => {
+        const cur = prev.find((p) => p.id === activeProfileId);
+        if (!cur || cur.label === state.profile.name.trim()) return prev;
+        const next = prev.map((p) =>
+          p.id === activeProfileId ? { ...p, label: state.profile.name.trim() } : p
+        );
+        saveProfiles(next);
+        return next;
+      });
+    }
+  }, [state, activeProfileId]);
 
-  // Apply theme attribute to document root
+  // Apply theme attribute & optional custom colors to document root
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', state.profile.theme || 'matcha');
-  }, [state.profile.theme]);
+    const theme = state.profile.theme || 'matcha';
+    document.documentElement.setAttribute('data-theme', theme);
+    applyCustomColorsToRoot(theme, state.profile.customColors);
+  }, [state.profile.theme, state.profile.customColors]);
+
+  const handleSwitchProfile = (id: string) => {
+    setActiveProfile(id);
+    setActiveProfileId(id);
+    setState(loadLocalState(id) || createSeedState());
+    setActiveRoute('overview');
+  };
+
+  const handleCreateProfile = (label: string) => {
+    const id = uid('user');
+    const nextProfiles = [...profiles, { id, label }];
+    setProfiles(nextProfiles);
+    saveProfiles(nextProfiles);
+    const fresh = createSeedState();
+    fresh.profile.name = label;
+    fresh.profile.onboardingDone = true;
+    saveLocalState(id, fresh);
+    setActiveProfile(id);
+    setActiveProfileId(id);
+    setState(fresh);
+    setActiveRoute('overview');
+  };
+
+  const handleDeleteProfile = (id: string) => {
+    if (profiles.length <= 1) return;
+    deleteProfileState(id);
+    const remaining = profiles.filter((p) => p.id !== id);
+    setProfiles(remaining);
+    saveProfiles(remaining);
+    if (activeProfileId === id) {
+      const nextId = remaining[0].id;
+      setActiveProfile(nextId);
+      setActiveProfileId(nextId);
+      setState(loadLocalState(nextId) || createSeedState());
+    }
+  };
 
   const mutate = (updater: (prev: AppState) => AppState) => {
     setState((prev) => ({ ...updater(prev), updatedAt: Date.now() }));
@@ -364,7 +430,6 @@ export default function App() {
           <GoalsView
             goals={state.goals}
             bingo={state.bingo}
-            year={new Date().getFullYear()}
             onUpdateGoalProgress={(id, delta) =>
               mutate((prev) => ({
                 ...prev,
@@ -533,6 +598,11 @@ export default function App() {
         return (
           <SettingsView
             state={state}
+            profiles={profiles}
+            activeProfileId={activeProfileId}
+            onSwitchProfile={handleSwitchProfile}
+            onCreateProfile={handleCreateProfile}
+            onDeleteProfile={handleDeleteProfile}
             syncConfig={syncConfig}
             onUpdateProfile={handleUpdateProfile}
             onToggleTab={handleToggleBuiltInTab}

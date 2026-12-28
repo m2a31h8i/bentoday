@@ -1,14 +1,65 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { AppState, CloudSyncConfig } from '../types';
 
-const STATE_KEY = 'bentoday_app_state_v3';
-const LEGACY_STATE_KEYS = ['bentoday_app_state_v1', 'bentoday_app_state_v2'];
+const LEGACY_STATE_KEYS = ['bentoday_app_state_v1', 'bentoday_app_state_v2', 'bentoday_app_state_v3'];
+const PROFILES_KEY = 'bentoday_profiles_v1';
+const ACTIVE_PROFILE_KEY = 'bentoday_active_profile_v1';
 const SYNC_KEY = 'bentoday_sync_config_v1';
 
-export function loadLocalState(): AppState | null {
+export interface LocalProfileMeta {
+  id: string;
+  label: string;
+}
+
+function stateKeyFor(profileId: string): string {
+  return `bentoday_state_${profileId}`;
+}
+
+export function loadProfiles(): LocalProfileMeta[] {
+  try {
+    const raw = localStorage.getItem(PROFILES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as LocalProfileMeta[];
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  const initial: LocalProfileMeta[] = [{ id: 'default', label: 'My Planner' }];
+  saveProfiles(initial);
+  return initial;
+}
+
+export function saveProfiles(profiles: LocalProfileMeta[]): void {
+  try {
+    localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+  } catch {
+    // ignore
+  }
+}
+
+export function getActiveProfileId(profiles: LocalProfileMeta[]): string {
+  try {
+    const saved = localStorage.getItem(ACTIVE_PROFILE_KEY);
+    if (saved && profiles.some((p) => p.id === saved)) return saved;
+  } catch {
+    // ignore
+  }
+  return profiles[0]?.id || 'default';
+}
+
+export function setActiveProfileId(profileId: string): void {
+  try {
+    localStorage.setItem(ACTIVE_PROFILE_KEY, profileId);
+  } catch {
+    // ignore
+  }
+}
+
+export function loadLocalState(profileId: string): AppState | null {
   try {
     LEGACY_STATE_KEYS.forEach((k) => localStorage.removeItem(k));
-    const raw = localStorage.getItem(STATE_KEY);
+    const raw = localStorage.getItem(stateKeyFor(profileId));
     if (!raw) return null;
     return JSON.parse(raw) as AppState;
   } catch {
@@ -16,11 +67,19 @@ export function loadLocalState(): AppState | null {
   }
 }
 
-export function saveLocalState(state: AppState): void {
+export function saveLocalState(profileId: string, state: AppState): void {
   try {
-    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    localStorage.setItem(stateKeyFor(profileId), JSON.stringify(state));
   } catch {
-    // Storage quota exceeded (e.g. many large photos)
+    // Storage quota exceeded
+  }
+}
+
+export function deleteProfileState(profileId: string): void {
+  try {
+    localStorage.removeItem(stateKeyFor(profileId));
+  } catch {
+    // ignore
   }
 }
 
