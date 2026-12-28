@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Patrick Hand', 'Fredoka', cursive;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+
+  /* Default theme: Matcha Picnic */
+  --bg: #fff8ea;
+  --bg-dot: #e8dcc2;
+  --surface: #fffdf7;
+  --surface-2: #f4ebd8;
+  --surface-3: #e7f2dc;
+  --ink: #463529;
+  --ink-soft: #756151;
+  --ink-faint: #a49383;
+  --accent: #7ab86b;
+  --accent-deep: #558c47;
+  --accent-soft: #d9f0cb;
+  --accent-2: #ff8e72;
+  --accent-2-soft: #ffe1d7;
+  --accent-3: #ffca5f;
+  --accent-3-soft: #fff0c4;
+  --berry: #ff7ba5;
+  --berry-soft: #ffdde8;
+  --sky-pill: #dff2ff;
+  --shadow: #46352926;
+  --shadow-strong: #46352938;
+  --tape: #ffd98a99;
+  --tape-2: #ffc4d699;
+}
+
+[data-theme='strawberry'] {
+  --bg: #fff2f6;
+  --bg-dot: #f2cfd9;
+  --surface: #fffbfd;
+  --surface-2: #ffe5ee;
+  --surface-3: #fff4dd;
+  --ink: #4e2d38;
+  --ink-soft: #815564;
+  --ink-faint: #b38997;
+  --accent: #f06e95;
+  --accent-deep: #c94c73;
+  --accent-soft: #ffd6e4;
+  --accent-2: #ff9d6e;
+  --accent-2-soft: #ffe3d3;
+  --accent-3: #ffd166;
+  --accent-3-soft: #fff2cc;
+  --berry: #a485f5;
+  --berry-soft: #eae2ff;
+  --sky-pill: #e1f1ff;
+  --shadow: #4e2d3824;
+  --shadow-strong: #4e2d3838;
+  --tape: #ffe08a99;
+  --tape-2: #c9f0d899;
+}
+
+[data-theme='honey'] {
+  --bg: #fff5e1;
+  --bg-dot: #ebd3ad;
+  --surface: #fffaf0;
+  --surface-2: #f9e6c4;
+  --surface-3: #fdeed5;
+  --ink: #4a3320;
+  --ink-soft: #7f5d40;
+  --ink-faint: #b09174;
+  --accent: #f29d38;
+  --accent-deep: #c77416;
+  --accent-soft: #ffe2b3;
+  --accent-2: #e86f51;
+  --accent-2-soft: #ffdcd2;
+  --accent-3: #84b86b;
+  --accent-3-soft: #ddf0d2;
+  --berry: #e87a9e;
+  --berry-soft: #ffdde8;
+  --sky-pill: #dcedfa;
+  --shadow: #4a332024;
+  --shadow-strong: #4a332038;
+  --tape: #b8e3b099;
+  --tape-2: #ffd0b099;
+}
+
+[data-theme='midnight'] {
+  --bg: #1b2033;
+  --bg-dot: #2b324e;
+  --surface: #252b44;
+  --surface-2: #303754;
+  --surface-3: #2a3a4a;
+  --ink: #fff4e4;
+  --ink-soft: #c9bfd1;
+  --ink-faint: #8e87a1;
+  --accent: #95d57e;
+  --accent-deep: #68ae53;
+  --accent-soft: #2e4a35;
+  --accent-2: #ff9c7d;
+  --accent-2-soft: #543330;
+  --accent-3: #ffd166;
+  --accent-3-soft: #524226;
+  --berry: #ff8fb8;
+  --berry-soft: #4e2d43;
+  --sky-pill: #2a3f5f;
+  --shadow: #0d101c66;
+  --shadow-strong: #0d101c99;
+  --tape: #ffcf6e66;
+  --tape-2: #ff9ec266;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Cute sketchy doodle card */
+.doodle-card {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px 26px 23px 20px / 24px 20px 25px 22px;
+  box-shadow: 4px 5px 0 var(--shadow);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.doodle-card-sm {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 16px 20px 18px 15px / 18px 15px 19px 17px;
+  box-shadow: 2.5px 3px 0 var(--shadow);
+}
+
+.doodle-card-dashed {
+  background: var(--surface-2);
+  border: 2.5px dashed var(--ink-faint);
+  border-radius: 22px 26px 22px 20px / 24px 20px 24px 22px;
+}
+
+/* Squishy playful doodle button */
+.doodle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  border: 2.25px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2.5px 3.5px 0 var(--shadow-strong);
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease, filter 120ms ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.doodle-btn:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+  box-shadow: 3px 4.5px 0 var(--shadow-strong);
+}
+
+.doodle-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0.5px 1px 0 var(--shadow-strong);
+}
+
+.doodle-btn-primary {
+  background: var(--accent);
+  color: #1f2a1b;
+}
+
+[data-theme='strawberry'] .doodle-btn-primary {
+  color: #fffafd;
+}
+
+[data-theme='midnight'] .doodle-btn-primary {
+  color: #172318;
+}
+
+.doodle-btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.doodle-btn-warm {
+  background: var(--accent-3);
+  color: #3f2d14;
+}
+
+.doodle-btn-berry {
+  background: var(--berry);
+  color: #fff;
+}
+
+/* Doodle input */
+.doodle-input {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px 16px 15px 13px / 15px 13px 16px 14px;
+  padding: 0.55rem 0.85rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  outline: none;
+  transition: box-shadow 120ms ease;
+}
+
+.doodle-input:focus {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.doodle-input::placeholder {
+  color: var(--ink-faint);
+}
+
+/* Washi tape accent */
+.washi-tape {
+  position: absolute;
+  height: 18px;
+  width: 68px;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--tape);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.washi-tape-pink {
+  background: var(--tape-2);
+  transform: translateX(-50%) rotate(2.5deg);
+}
+
+/* Organic doodle pill badge */
+.doodle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1.8px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Floating & gentle wobble animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+@keyframes floatCloud {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(10px); }
+}
+
+@keyframes steamPuff {
+  0% { transform: translateY(0) scale(0.8); opacity: 0.85; }
+  100% { transform: translateY(-16px) scale(1.25); opacity: 0; }
+}
+
+@keyframes gentleWiggle {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-cloud {
+  animation: floatCloud 7.5s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: gentleWiggle 2.8s ease-in-out infinite;
+}
+
+.animate-steam {
+  animation: steamPuff 2s ease-out infinite;
+}
+
+/* Mobile safe area spacing */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-dot);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+/* Polaroid card */
+.polaroid {
+  background: #fffdf9;
+  color: #463529;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 10px 10px 28px 10px;
+  box-shadow: 4px 5px 0 var(--shadow);
+}
+
+[data-theme='midnight'] .polaroid {
+  background: #fff9ef;
+  color: #463529;
+}
+
+/* Wavy underline for cute headings */
+.wavy-underline {
+  text-decoration: underline wavy var(--accent-2);
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2.5px;
+}
+
+/* Custom scrollbar hiding for horizontal trays */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,35 @@
+{
+  "name": "BentoDay — Everyday Doodle Planner",
+  "short_name": "BentoDay",
+  "description": "A cute, happy doodle planner where every task and habit fills your daily bento plate with yummy food!",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff8ea",
+  "theme_color": "#fff8ea",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today's Bento",
+      "short_name": "Today",
+      "url": "/?tab=overview"
+    },
+    {
+      "name": "Quick Widget",
+      "short_name": "Widget",
+      "url": "/?widget=1"
+    },
+    {
+      "name": "Daily Habits",
+      "short_name": "Habits",
+      "url": "/?tab=habits"
+    }
+  ]
+}
