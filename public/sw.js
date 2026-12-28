@@ -1,5 +1,5 @@
-const CACHE_NAME = 'bentoday-v1';
-const ASSETS = ['/', '/index.html', '/icon.svg', '/manifest.webmanifest'];
+const CACHE_NAME = 'bentoday-v2';
+const ASSETS = ['./', './index.html', './icon.svg', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,6 +29,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/index.html')))
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
   );
 });

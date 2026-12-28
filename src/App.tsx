@@ -43,6 +43,7 @@ import { SettingsView } from './components/SettingsView';
 import { QuickTaskModal } from './components/QuickTaskModal';
 import { WidgetView } from './components/WidgetView';
 import { OnboardingModal } from './components/OnboardingModal';
+import { InstallAppButton } from './components/InstallButton';
 
 type ActiveRoute = BuiltInTab | `custom:${string}`;
 
@@ -682,14 +683,17 @@ export default function App() {
             <FoodDoodle food="onigiri" size={28} />
             <span className="font-display text-lg font-bold">{state.profile.plannerTitle}</span>
           </div>
-          <button
-            type="button"
-            onClick={() => setActiveRoute('settings')}
-            className="doodle-btn doodle-btn-secondary px-2.5 h-10 text-xs"
-            title="Sync & settings"
-          >
-            {syncConfig.userEmail ? <Cloud size={15} className="text-[var(--accent-deep)]" /> : <CloudOff size={15} />}
-          </button>
+          <div className="flex items-center gap-1.5">
+            <InstallAppButton compact />
+            <button
+              type="button"
+              onClick={() => setActiveRoute('settings')}
+              className="doodle-btn doodle-btn-secondary px-2.5 h-10 text-xs"
+              title="Sync & settings"
+            >
+              {syncConfig.userEmail ? <Cloud size={15} className="text-[var(--accent-deep)]" /> : <CloudOff size={15} />}
+            </button>
+          </div>
         </div>
 
         {/* Desktop utility strip */}
@@ -706,6 +710,7 @@ export default function App() {
             )}
           </span>
           <div className="flex items-center gap-2">
+            <InstallAppButton compact />
             <button
               type="button"
               onClick={() => setWidgetMode(true)}

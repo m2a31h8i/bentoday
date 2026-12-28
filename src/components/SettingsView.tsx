@@ -26,6 +26,7 @@ import {
 } from '../lib/sync';
 import { FoodDoodle } from './FoodDoodles';
 import { DEFAULT_CUSTOM_COLORS, FoodPicker, MODULE_META, THEME_OPTIONS } from './FoodPicker';
+import { InstallAppButton } from './InstallButton';
 
 interface SettingsViewProps {
   state: AppState;
@@ -447,9 +448,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               Works as an installable mobile app (PWA) with a compact live widget screen!
             </p>
           </div>
-          <button type="button" onClick={onOpenWidgetMode} className="doodle-btn doodle-btn-warm px-4 py-2 text-xs">
-            <ExternalLink size={14} /> Open Widget Mode
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <InstallAppButton label="One-Click Install" />
+            <button type="button" onClick={onOpenWidgetMode} className="doodle-btn doodle-btn-secondary px-4 py-2 text-xs">
+              <ExternalLink size={14} /> Open Widget Mode
+            </button>
+          </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-bold">
           <div className="rounded-2xl border-2 border-[#2b3e52]/40 bg-white/75 p-3 space-y-1">

@@ -28,7 +28,21 @@ It starts as a **completely clean slate** with zero pre-filled sample data — a
 
 ---
 
-## 📥 How to Download & Run (Super Easy!)
+## 📱 One-Click Download for Mobile (No Play Store / App Store!)
+
+Open the live link on your phone and tap the **`Install`** button inside the app:
+
+- **Live App:** **https://m2a31h8i.github.io/bentoday/**
+- **Quick Widget View:** **https://m2a31h8i.github.io/bentoday/?widget=1**
+
+1. **Android (Chrome / Edge):** Tap the **Install** button at the top of BentoDay → tap **Install** (1 click!).
+2. **iPhone / iPad (Safari):** Tap the **Install** button for the quick guide → **Share** → **Add to Home Screen**.
+
+Works **offline** once installed, with its own cute onigiri app icon!
+
+---
+
+## 📥 How to Download the Code (Optional — for Computers)
 
 ### Step 1: Install Node.js (one time only)
 Download and install the **LTS** version of Node.js from [https://nodejs.org](https://nodejs.org).
